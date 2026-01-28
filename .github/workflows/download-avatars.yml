@@ -1,0 +1,27 @@
+name: Download Synthetic Avatars
+
+on:
+  workflow_dispatch:  # Manual trigger
+
+jobs:
+  download:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Download faces
+        run: |
+          mkdir -p public/images/synthetic-avatars
+          for i in {1..100}; do
+            curl -s "https://thispersondoesnotexist.com" -o "public/images/synthetic-avatars/face_${i}.jpg"
+            echo "Downloaded face_${i}.jpg"
+            sleep 1
+          done
+          
+      - name: Commit images
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
+          git add public/images/synthetic-avatars/
+          git commit -m "Add synthetic user avatars"
+          git push
